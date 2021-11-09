@@ -93,7 +93,9 @@ class ValuesView(MappingView, Collection):
 
 # Notes
 
-Note that `__contains__` and `__iter__` really pass on the work to the wrapped `_mapping`. 
+Note that the views' `__contains__` and `__iter__` really pass on the work to the wrapped `_mapping`'s 
+`__contains__` and `__iter__`.
 So if you're here to optimize those, you should really optimize them at the level of your mapping 
 (i.e. your `KvReader`/`KvPersister`, often just called "store" here). 
+
 
