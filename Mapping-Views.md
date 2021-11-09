@@ -19,7 +19,7 @@ ou'll need to know a little bit about what these `MappingViews` must be like.
 Looking into the code of CPython, you'll end up in C code, so I looked at `pypy` code. 
 I could only find 2.7 code for `MappingView`, and using that template works for me in python 3. 
 
-Here's what I found [here](https://foss.heptapod.net/pypy/pypy/-/blob/branch/default/lib-python/2.7/_abcoll.py#L431).
+Here's what I found [here](https://foss.heptapod.net/pypy/pypy/-/blob/branch/py3.8/lib-python/3/_collections_abc.py#L694).
 
 
 ```python
