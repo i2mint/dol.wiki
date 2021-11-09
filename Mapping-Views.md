@@ -17,13 +17,14 @@ ou'll need to know a little bit about what these `MappingViews` must be like.
 
 
 Looking into the code of CPython, you'll end up in C code, so I looked at `pypy` code. 
-I could only find 2.7 code for `MappingView`, and using that template works for me in python 3. 
 
 Here's what I found [here](https://foss.heptapod.net/pypy/pypy/-/blob/branch/py3.8/lib-python/3/_collections_abc.py#L694).
 
 
 ```python
 class MappingView(Sized):
+
+    __slots__ = '_mapping',
 
     def __init__(self, mapping):
         self._mapping = mapping
@@ -37,6 +38,8 @@ class MappingView(Sized):
 
 class KeysView(MappingView, Set):
 
+    __slots__ = ()
+
     @classmethod
     def _from_iterable(self, it):
         return set(it)
@@ -45,10 +48,12 @@ class KeysView(MappingView, Set):
         return key in self._mapping
 
     def __iter__(self):
-        for key in self._mapping:
-            yield key
+        yield from self._mapping
+
 
 class ItemsView(MappingView, Set):
+
+    __slots__ = ()
 
     @classmethod
     def _from_iterable(self, it):
@@ -61,18 +66,21 @@ class ItemsView(MappingView, Set):
         except KeyError:
             return False
         else:
-            return v == value
+            return v is value or v == value
 
     def __iter__(self):
         for key in self._mapping:
             yield (key, self._mapping[key])
 
 
-class ValuesView(MappingView):
+class ValuesView(MappingView, Collection):
+
+    __slots__ = ()
 
     def __contains__(self, value):
         for key in self._mapping:
-            if value == self._mapping[key]:
+            v = self._mapping[key]
+            if v is value or v == value:
                 return True
         return False
 
