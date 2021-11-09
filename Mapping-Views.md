@@ -9,8 +9,8 @@ extra methods).
 
 (TODO: Include some links to a tutorial about them, and recipes around them). 
 
-You can take that for granted most of the time, but if you need to, or want to, customize 
-behavior here too. 
+You can take that for granted most of the time,
+but you may need to, or want to, customize behavior here too. 
 You might want to change how an existing functionality works (say, implement database-specific optimizations of 
 the iteration, or containment) or add some functionality. 
 ou'll need to know a little bit about what these `MappingViews` must be like. 
