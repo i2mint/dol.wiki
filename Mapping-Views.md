@@ -16,10 +16,8 @@ the iteration, or containment) or add some functionality.
 ou'll need to know a little bit about what these `MappingViews` must be like. 
 
 
-Looking into the code of CPython, you'll end up in C code, so I looked at `pypy` code. 
-
-Here's what I found [here](https://foss.heptapod.net/pypy/pypy/-/blob/branch/py3.8/lib-python/3/_collections_abc.py#L694).
-
+Looking into the code of CPython, you'll end up in C code, so I looked at 
+[`pypy` code](https://foss.heptapod.net/pypy/pypy/-/blob/branch/py3.8/lib-python/3/_collections_abc.py#L694):
 
 ```python
 class MappingView(Sized):
@@ -91,11 +89,52 @@ class ValuesView(MappingView, Collection):
 ```
 
 
-# Notes
+# Custom Mapping Views
 
-Note that the views' `__contains__` and `__iter__` really pass on the work to the wrapped `_mapping`'s 
-`__contains__` and `__iter__`.
-So if you're here to optimize those, you should really optimize them at the level of your mapping 
-(i.e. your `KvReader`/`KvPersister`, often just called "store" here). 
+Sometimes you might want to bring your own custom mapping views. 
+But in doing so, it's important to understand when it might be a good idea, when in might not, 
+and some mistakes you might want to keep an eye on.
+
+So when **would** you want to make your custom mapping views?
+
+## Optimize derived view methods
+
+By "derived" methods I mean those that are implemented using the existing methods (`__contains__`, `__iter__`, `__len__`...). 
+For example, the base `KeysView` and `ValuesView` subclass 
+[`Set`](https://foss.heptapod.net/pypy/pypy/-/blob/branch/py3.8/lib-python/3/_collections_abc.py#L416), 
+which uses those methods to carry out set operations. 
+
+Let's have a look at one of these: `is_disjoint`.
+
+```python
+    def isdisjoint(self, other):
+        'Return True if two sets have a null intersection.'
+        for value in other:
+            if value in self:
+                return False
+        return True
+```
+
+Perhaps your backend is a remote DB and it would be wasteful to ask it if 
+`value` is in it, for every `value` of `other`, one at a time.
+Instead, there's a DB trick you know of that allows you to make a single bulk request. 
+
+The reason why we said "derived" view methods is because methods like 
+`__contains__` and `__iter__` really pass on the work to the wrapped `_mapping`'s 
+`__contains__` and `__iter__`. 
+So if you're here to optimize those, you should really optimize them at the level of the `_mapping` that has those views. 
+That way, the views' `__contains__` and `__iter__` automatically enjoy that optimization, but so 
+does the `_mapping`!
+
+## Add new methods
+
+Maybe you want a `.unique()` or `.distinct()` method that will give you unique values. 
+It's not in the base `ValuesView`, so you make it.
+
+## Warning
+
+You must take caution when customizing existing methods or adding your own. 
+If you do so using some DB trick that bi-passes the `_mapping`, it will not play well with store wrappers, 
+so you need to make arrangements so they do.
 
 
