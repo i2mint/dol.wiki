@@ -1,14 +1,14 @@
 
 # Why all these small functions
 
-Critique
+**Critique**
 
 All these small functions make me have to jump around code instead of just reading linearly. 
 It seems sometimes that it's unnecessary. For example, the `not_a_mac_junk_path` function: 
 If I want to filter out those "mac junk" keys I just use `lambda x: x.endswith('.DS_Store')` 
 in my filter, and Bob's your uncle!
 
-Comeback
+**Comeback**
 
 By the way, since you mention uncle Bob, know that uncle Bob (Robert Cecil Martin) very clearly 
 favors small function. See [this section](https://www.youtube.com/watch?v=7EmboKQH8lM&t=3325s)
