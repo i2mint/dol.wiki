@@ -39,7 +39,7 @@ There's so much to unpack here.
 In short:
 
 * Though "persistence with consistence" is part of what `dol` is about, it's more general than that: It's about creating purpose-specific data access objects on top of data sources/targets facading-away any non-purpose-specific particulars. Persistence is often one of these non-purpose-specific particulars.
-* You don't think data should be transformed when stored, yet data is **always** (a very literal always) transformed. Serialization and deserialization **are** a particular form of transformation. 
+* You don't think data should be transformed when stored, yet data is **always** (a very literal always) transformed. Serialization and deserialization **are** transformations. 
 
 I understand, though, that this subsuming perspective is hard to see at first. 
 This critique has happened before. In fact, I recorded an actual (chat) conversation (changing the names) 
