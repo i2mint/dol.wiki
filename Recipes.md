@@ -1,6 +1,5 @@
 
-
-# Problem: 
+# Problem: Deserialize or format data according to extension
 
 ## Solution: Use `wrap_kvs` with the `postget` argument.
 
