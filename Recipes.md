@@ -1,3 +1,20 @@
+# Problem: Make directories automatically and copy files recursively
+
+## Solution: Use `Files`, `MakeMissingDirsStoreMixin`, and `.update`
+
+```python
+from dol import Files, MakeMissingDirsStoreMixin
+
+class F(MakeMissingDirsStoreMixin, Files):
+    """Files reader/writer that creates directories as needed (on write)"""
+
+def copy_files_recursively(src_dir, targ_dir):
+    F(targ_dir).update(Files(src_dir))
+    
+```
+
+![image](https://user-images.githubusercontent.com/1906276/148138191-171dd910-7585-4a94-9469-f0b6a5bc7e1a.png)
+
 
 # Problem: Deserialize or format data according to extension
 
