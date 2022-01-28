@@ -1,3 +1,29 @@
+# Problem: I want to copy data from a source store to another
+
+## Solution
+
+Simple answer: Make the appropriate stores for target and src, then:
+
+```python
+target.update(src)  # update target with src
+```
+
+If `update` hasn't been transformed, this equivalent to:
+
+```python
+for k, v in src.items():
+    target[k] = v
+```
+
+But the key lies in what's "appropriate" (by that I mean "the ones that will make target.update(src) do what you want it to do.
+
+Considerations:
+* `src` values and keys should be aligned for the task. This means `src` should be able to read from where you want the data copied from and give you values (`obj_of_data`) that target knows how to convert for writing in its own system/format etc. (`data_of_obj`). Also, they must use a common key (though can have different internal (id) representations. 
+One must consider if target should be emptied first (only contain src or be "enhanced" with source data
+One must consider if existing data should be overwritten with src data, and either take care of this case in a for loop, or wrap target's setitem with a "skip silently of key already exists" logic.
+etc.?
+
+
 # Problem: Make directories automatically and copy files recursively
 
 ## Solution: Use `Files`, `MakeMissingDirsStoreMixin`, and `.update`
