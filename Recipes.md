@@ -114,3 +114,14 @@ class CsvStore(FilesOfZip):
     """Docs"""
     
 ```
+
+
+
+# Problem: I want to convert filesystem to Store, while having folder views
+
+## Solution
+Here is a simple one-liner to do that
+```python
+def to_dict_of_stores(rootdir):
+    return {root: Files(root) for root, _, _ in os.walk(rootdir)}
+```
