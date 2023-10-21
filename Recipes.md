@@ -26,12 +26,13 @@ etc.?
 
 # Problem: Make directories automatically and copy files recursively
 
-## Solution: Use `Files`, `MakeMissingDirsStoreMixin`, and `.update`
+## Solution: Use `Files`, `mk_dirs_if_missing`, and `.update`
 
 ```python
-from dol import Files, MakeMissingDirsStoreMixin
+from dol import Files, mk
 
-class F(MakeMissingDirsStoreMixin, Files):
+@mk_dirs_if_missing
+class F(Files):
     """Files reader/writer that creates directories as needed (on write)"""
 
 def copy_files_recursively(src_dir, targ_dir):
